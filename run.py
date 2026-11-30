@@ -1,11 +1,13 @@
+# Importa a aplicação criada pelo pacote app.
 from app import create_app, db
 
+# Cria uma instância da aplicação Flask.
 app = create_app()
 
 if __name__ == '__main__':
+    # Cria as tabelas no banco antes de iniciar o servidor.
     with app.app_context():
-        # Cria as tabelas automaticamente se não existirem
         db.create_all()
 
-    # Inicia o servidor local com hot-reload ativo
+    # Inicia o servidor em modo de desenvolvimento.
     app.run(debug=True)

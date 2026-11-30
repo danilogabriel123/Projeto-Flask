@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Configurações básicas da página e título. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema Web Flask MVC</title>
+    <!-- Folha de estilos compartilhada por todas as páginas. -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- Cabeçalho e navegação principal. -->
     <header class="navbar">
         <div class="nav-container">
             <a href="{{ url_for('user.index') }}" class="brand">Flask MVC</a>
             <nav class="nav-links">
                 <a href="{{ url_for('user.index') }}">Início</a>
+                <!-- Links disponíveis apenas para usuários autenticados. -->
                 {% if session.get('user_id') %}
                     <a href="{{ url_for('user.perfil') }}">Meu Perfil</a>
                     {% if session.get('user_tipo') == 'admin' %}
@@ -19,6 +23,7 @@
                     {% endif %}
                     <a href="{{ url_for('auth.logout') }}" class="btn-logout">Sair</a>
                 {% else %}
+                    <!-- Links exibidos para visitantes não autenticados. -->
                     <a href="{{ url_for('auth.login') }}">Entrar</a>
                     <a href="{{ url_for('auth.cadastro') }}" class="btn-primary">Cadastrar</a>
                 {% endif %}
@@ -26,6 +31,7 @@
         </div>
     </header>
     <main class="container">
+        <!-- Exibe mensagens enviadas pelas rotas da aplicação. -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <div class="flash-messages">
@@ -35,8 +41,10 @@
                 </div>
             {% endif %}
         {% endwith %}
+        <!-- Espaço preenchido pelo conteúdo de cada página. -->
         {% block content %}{% endblock %}
     </main>
+    <!-- Rodapé compartilhado. -->
     <footer class="footer">
         <p>&copy; 2024 - Guia Prático Flask MVC para Sistemas Web</p>
     </footer>
